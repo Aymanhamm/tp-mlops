@@ -1,0 +1,8 @@
+PS> kubectl delete -f k8s/
+deployment.apps "fraude-api" deleted
+service "fraude-api" deleted
+
+PS> kind delete cluster --name tp-mlops
+Deleting cluster "tp-mlops" ...
+Deleted nodes: ["tp-mlops-control-plane"]
+

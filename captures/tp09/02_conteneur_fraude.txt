@@ -1,0 +1,56 @@
+PS> docker run -d --name fraude -p 8000:8000 fraude-api:1.0
+785575a7393955dfe04975d29421be76f31ff5cdf1a7fef5f0b5fabe7e2bd91d
+
+PS> docker ps --filter name=fraude
+CONTAINER ID   IMAGE            COMMAND                  CREATED              STATUS          PORTS                                         NAMES
+785575a73939   fraude-api:1.0   "uvicorn api.main:ap…"   About a minute ago   Up 49 seconds   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   fraude
+
+PS> curl.exe -s http://localhost:8000/health
+{"statut":"ok","version":"1.0","hote":"785575a73939"}
+PS> curl.exe -s -X POST http://localhost:8000/predict -H Content-Type: application/json -d {"montant": 1800, "anciennete": 30, "freq_24h": 4, "nuit": 1}
+{"fraude":true,"probabilite":0.8899,"version":"1.0","hote":"785575a73939"}
+PS> curl.exe -s -w \nHTTP %{http_code} -X POST http://localhost:8000/predict -H Content-Type: application/json -d {"montant": 1800, "anciennete": 30, "freq_24h": 4}
+{"detail":[{"type":"missing","loc":["body","nuit"],"msg":"Field required","input":{"montant":1800,"anciennete":30,"freq_24h":4}}]}
+HTTP 422
+PS> docker logs fraude
+/usr/local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator DecisionTreeClassifier from version 1.8.0 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator RandomForestClassifier from version 1.8.0 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:42774 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57408 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52806 - "POST /predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:44040 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+
+PS> docker exec fraude python -c import sklearn; print(sklearn.__version__)
+1.9.1
+
+PS> docker exec fraude ls /app /app/models
+/app:
+api
+models
+requirements.txt
+
+/app/models:
+model.pkl
+
+PS> docker stats --no-stream fraude
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O         PIDS
+785575a73939   fraude    0.42%     140MiB / 7.649GiB   1.79%     5.37kB / 3.75kB   4.56MB / 1.54MB   16
+
+PS> docker stop fraude
+fraude
+
+PS> docker ps -a --filter name=fraude
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS                      PORTS     NAMES
+785575a73939   fraude-api:1.0   "uvicorn api.main:ap…"   4 minutes ago   Exited (0) 17 seconds ago             fraude
+
+PS> docker rm fraude
+fraude
+

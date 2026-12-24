@@ -1,0 +1,19 @@
+PS> docker --version
+Docker version 28.3.3, build 980b856
+
+PS> docker run --rm python:3.12-slim python --version
+Python 3.12.16
+
+PS> docker run --rm python:3.12-slim python -c print('Bonjour depuis un conteneur')
+Bonjour depuis un conteneur
+
+PS> docker run --name essai python:3.12-slim python --version
+Python 3.12.16
+
+PS> docker ps -a --filter name=essai
+CONTAINER ID   IMAGE              COMMAND              CREATED          STATUS                      PORTS     NAMES
+0714ca80b11c   python:3.12-slim   "python --version"   18 seconds ago   Exited (0) 10 seconds ago             essai
+
+PS> docker rm essai
+essai
+

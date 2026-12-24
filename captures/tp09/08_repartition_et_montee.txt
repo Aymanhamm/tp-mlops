@@ -1,0 +1,35 @@
+PS> kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 10
+If you don't see a command prompt, try pressing enter.
+21:06:51 {'v1.0': 5} pods: 2 erreurs: 0
+21:06:54 {'v1.0': 7} pods: 2 erreurs: 0
+21:06:56 {'v1.0': 8} pods: 2 erreurs: 0
+21:06:58 {'v1.0': 6} pods: 2 erreurs: 0
+21:07:00 {'v1.0': 8} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-zhrcm': 23, 'fraude-api-7b597b698c-wcrnq': 11}
+pod "client" deleted
+
+PS> kubectl scale deployment fraude-api --replicas=4
+deployment.apps/fraude-api scaled
+
+PS> kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-bpgcf   0/1     Running   0          4s
+fraude-api-7b597b698c-j4zb5   0/1     Running   0          4s
+fraude-api-7b597b698c-wcrnq   1/1     Running   0          3m5s
+fraude-api-7b597b698c-zhrcm   1/1     Running   0          3m5s
+
+PS> kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-bpgcf   1/1     Running   0          34s
+fraude-api-7b597b698c-j4zb5   1/1     Running   0          34s
+fraude-api-7b597b698c-wcrnq   1/1     Running   0          3m35s
+fraude-api-7b597b698c-zhrcm   1/1     Running   0          3m35s
+
+PS> kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 6
+If you don't see a command prompt, try pressing enter.
+21:07:43 {'v1.0': 3} pods: 2 erreurs: 0
+21:07:46 {'v1.0': 8} pods: 3 erreurs: 0
+21:07:48 {'v1.0': 4} pods: 3 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-zhrcm': 6, 'fraude-api-7b597b698c-j4zb5': 2, 'fraude-api-7b597b698c-wcrnq': 5, 'fraude-api-7b597b698c-bpgcf': 2}
+pod "client" deleted
+

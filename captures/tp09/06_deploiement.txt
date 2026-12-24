@@ -1,0 +1,45 @@
+PS> kubectl apply -f k8s/
+deployment.apps/fraude-api created
+service/fraude-api created
+
+PS> kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-wcrnq   0/1     Running   0          4s
+fraude-api-7b597b698c-zhrcm   0/1     Running   0          4s
+
+PS> kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-wcrnq   1/1     Running   0          60s
+fraude-api-7b597b698c-zhrcm   1/1     Running   0          60s
+
+PS> kubectl get deployments,services,pods
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/fraude-api   2/2     2            2           61s
+
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/fraude-api   ClusterIP   10.96.202.40   <none>        80/TCP    61s
+service/kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP   3m41s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/fraude-api-7b597b698c-wcrnq   1/1     Running   0          61s
+pod/fraude-api-7b597b698c-zhrcm   1/1     Running   0          61s
+
+PS> kubectl describe pod fraude-api-7b597b698c-wcrnq   (fin : Events)
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  63s                default-scheduler  Successfully assigned default/fraude-api-7b597b698c-wcrnq to tp-mlops-control-plane
+  Normal   Pulled     61s                kubelet            Container image "fraude-api:1.0" already present on machine and can be accessed by the pod
+  Normal   Created    61s                kubelet            Container created
+  Normal   Started    60s                kubelet            Container started
+  Warning  Unhealthy  29s (x5 over 60s)  kubelet            Readiness probe failed: Get "http://10.244.0.6:8000/health": dial tcp 10.244.0.6:8000: connect: connection refused
+
+PS> kubectl logs fraude-api-7b597b698c-wcrnq --tail=8
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     10.244.0.1:38638 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:44390 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:42338 - "GET /health HTTP/1.1" 200 OK
+

@@ -1,0 +1,59 @@
+== Terminal 2
+PS> kubectl set image deployment/fraude-api api=fraude-api:2.0
+deployment.apps/fraude-api image updated
+
+PS> kubectl rollout status deployment/fraude-api
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+deployment "fraude-api" successfully rolled out
+
+== Terminal 1 (client)
+PS> kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 90
+If you don't see a command prompt, try pressing enter.
+21:17:15 {'v1.0': 6} pods: 2 erreurs: 0
+21:17:18 {'v1.0': 7} pods: 2 erreurs: 0
+21:17:20 {'v1.0': 5} pods: 2 erreurs: 0
+21:17:22 {'v1.0': 4} pods: 2 erreurs: 0
+21:17:25 {'v1.0': 3} pods: 1 erreurs: 0
+21:17:27 {'v1.0': 4} pods: 1 erreurs: 0
+21:17:30 {'v1.0': 4} pods: 2 erreurs: 0
+21:17:32 {'v1.0': 4} pods: 2 erreurs: 0
+21:17:34 {'v1.0': 4} pods: 1 erreurs: 0
+21:17:36 {'v1.0': 7} pods: 2 erreurs: 0
+21:17:38 {'v1.0': 5} pods: 2 erreurs: 0
+21:17:41 {'v1.0': 6} pods: 2 erreurs: 0
+21:17:43 {'v1.0': 4} pods: 2 erreurs: 0
+21:17:45 {'v1.0': 7} pods: 2 erreurs: 0
+21:17:48 {'v1.0': 7} pods: 2 erreurs: 0
+21:17:50 {'v1.0': 2} pods: 2 erreurs: 0
+21:17:52 {'v1.0': 3} pods: 2 erreurs: 0
+21:17:54 {'v1.0': 2} pods: 2 erreurs: 0
+21:17:57 {'v1.0': 3} pods: 2 erreurs: 0
+21:17:59 {'v1.0': 3} pods: 2 erreurs: 0
+21:18:02 {'v1.0': 5} pods: 2 erreurs: 0
+21:18:04 {'v1.0': 4} pods: 2 erreurs: 0
+21:18:06 {'v1.0': 7} pods: 2 erreurs: 0
+21:18:08 {'v1.0': 5} pods: 2 erreurs: 0
+21:18:11 {'v1.0': 2, 'v2.0': 1} pods: 2 erreurs: 0
+21:18:13 {'v1.0': 3, 'v2.0': 1} pods: 2 erreurs: 0
+21:18:15 {'v2.0': 1, 'v1.0': 4} pods: 2 erreurs: 0
+21:18:17 {'v1.0': 2, 'v2.0': 2} pods: 2 erreurs: 0
+21:18:20 {'v1.0': 4, 'v2.0': 1} pods: 2 erreurs: 0
+21:18:22 {'v2.0': 3, 'v1.0': 3} pods: 2 erreurs: 0
+21:18:24 {'v2.0': 3, 'v1.0': 1} pods: 2 erreurs: 0
+21:18:26 {'v2.0': 5, 'v1.0': 1} pods: 2 erreurs: 0
+21:18:28 {'v1.0': 3, 'v2.0': 1} pods: 2 erreurs: 0
+21:18:30 {'v2.0': 5} pods: 1 erreurs: 0
+21:18:33 {'v1.0': 2, 'v2.0': 2} pods: 2 erreurs: 0
+21:18:35 {'v2.0': 3, 'v1.0': 1} pods: 2 erreurs: 0
+21:18:37 {'v2.0': 3, 'v1.0': 3} pods: 2 erreurs: 0
+21:18:39 {'v1.0': 3, 'v2.0': 1} pods: 2 erreurs: 0
+21:18:41 {'v1.0': 4, 'v2.0': 3} pods: 2 erreurs: 0
+21:18:44 {'v1.0': 2, 'v2.0': 1} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-6hwsv': 52, 'fraude-api-7b597b698c-btn24': 97, 'fraude-api-5646748c6d-7jw52': 35, 'fraude-api-5646748c6d-crbmz': 1}
+pod "client" deleted
+
