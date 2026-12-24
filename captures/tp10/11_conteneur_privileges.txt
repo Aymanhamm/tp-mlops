@@ -1,0 +1,38 @@
+PS> docker run -d --name mauvais -p 8081:8000 fraude-api:mauvais
+20133252a228cc7c8fc0568481ebdde2d82865cac8c51e88f6ee15816ed05910
+
+PS> docker run -d --name securisee -p 8082:8000 --env-file .env fraude-api:securisee
+c952001d2b3a6fbda4a7cf63159f59f78fb7d2e2de616fb53046a2c7eb3a2fcb
+
+PS> python appel.py POST http://127.0.0.1:8082/v1/predict --cle $CLE
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"5479e806"}
+
+PS> docker exec mauvais whoami
+root
+
+PS> docker exec mauvais touch models/modele_pirate.pkl
+
+PS> docker exec mauvais ls -l models
+total 7956
+-rwxr-xr-x 1 root root 8145241 Dec 24 20:59 model.pkl
+-rw-r--r-- 1 root root       0 Dec 24 21:46 modele_pirate.pkl
+
+PS> docker exec securisee whoami
+app
+
+PS> docker exec securisee touch models/modele_pirate.pkl
+touch: cannot touch 'models/modele_pirate.pkl': Permission denied
+
+PS> docker exec securisee ls -l models
+total 7956
+-rwxr-xr-x 1 root root 8145241 Dec 24 20:59 model.pkl
+
+PS> docker rm -f mauvais securisee
+mauvais
+securisee
+
+PS> docker rmi fraude-api:mauvais
+Untagged: fraude-api:mauvais
+Deleted: sha256:23321590fc2447b248b08b4dd1f2c41afb210d8e7a40f2d7b79d11bf8bc6891c
+

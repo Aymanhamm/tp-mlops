@@ -1,0 +1,24 @@
+PS> python -m pytest -q
+.....                                                                    [100%]
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 31.77s
+
+PS> python tests/charge.py http://127.0.0.1:8000/v1/predict 200 1
+200 requetes, 1 clients : 10 req/s, mediane 95.6 ms, p95 128.8 ms
+
+PS> python tests/charge.py http://127.0.0.1:8001/v1/predict 200 1
+200 requetes, 1 clients : 2 req/s, mediane 464.8 ms, p95 750.4 ms
+
+== 1 processus
+PS> python tests/charge.py http://127.0.0.1:8000/v1/predict 400 20
+400 requetes, 20 clients : 9 req/s, mediane 1847.0 ms, p95 3748.9 ms
+
+== 2 processus (--workers 2)
+PS> python tests/charge.py http://127.0.0.1:8000/v1/predict 400 20
+400 requetes, 20 clients : 17 req/s, mediane 1111.7 ms, p95 2060.7 ms
+

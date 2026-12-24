@@ -1,0 +1,36 @@
+== Terminal 1, brouillon
+2026-12-24 21:31:58,931 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:50995 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-24 21:32:07,940 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:50999 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51007 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51009 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51011 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51013 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51015 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51017 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51019 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51021 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51023 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51025 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+
+== Terminal 2, version securisee
+2026-12-24 21:31:54,278 INFO prediction id=19d24f53 version=1.0.0 proba=0.8899 duree_ms=337.3
+2026-12-24 21:32:13,357 INFO prediction id=1b638bb4 version=1.0.0 proba=0.8899 duree_ms=75.0
+2026-12-24 21:35:07,401 INFO prediction id=95aa37c1 version=1.0.0 proba=0.8899 duree_ms=102.7
+2026-12-24 21:35:07,496 INFO prediction id=55289e08 version=1.0.0 proba=0.8899 duree_ms=81.8
+INFO:     127.0.0.1:51030 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51032 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51034 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51075 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:51077 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:53841 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:53858 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:53858 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:53858 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+
+Nombre de reponses par code :
+    123 HTTP/1.1" 200 
+     14 HTTP/1.1" 401 
+      7 HTTP/1.1" 422 
+     41 HTTP/1.1" 429 
