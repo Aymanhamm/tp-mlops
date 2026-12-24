@@ -1,0 +1,7 @@
+PS> python src/xai_global.py
+              gini  permutation    shap
+montant     0.4795       0.5806  0.1194
+anciennete  0.2363       0.2510  0.0601
+freq_24h    0.1911       0.2614  0.0585
+nuit        0.0931       0.2038  0.0584
+
