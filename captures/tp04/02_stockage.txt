@@ -1,0 +1,6 @@
+PS> dvc push
+5 files pushed
+
+PS> dvc status -c
+Cache and remote 'local' are in sync.
+
