@@ -1,0 +1,37 @@
+flask_v1_benali.png : ['Fraude probable : probabilite 0.8899']
+flask_v1_montant_negatif.png : ['Transaction normale : probabilite 0.0011']
+flask_v2_benali.png : ['Fraude probable : probabilite 0.8899']
+flask_v2_montant_negatif.png : ['Valeur hors bornes : montant']
+django_benali.png : ['Fraude probable : probabilite 0,8899 - modele 1.0.0, reference 0be8e785']
+django_normal.png : ['Transaction normale : probabilite 0,0011 - modele 1.0.0, reference 1fe9b456']
+django_montant_negatif.png : ['Assurez-vous que cette valeur est supérieure ou égale à 0.01.']
+lignes 'prediction id' dans le journal de l'API : 3 avant, 3 apres le montant -5
+INFO:     127.0.0.1:60040 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+2026-12-24 21:51:37,161 INFO prediction id=7e065bd9 version=1.0.0 proba=0.8899 duree_ms=1258.7
+INFO:     127.0.0.1:62263 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-24 21:53:27,852 INFO prediction id=0be8e785 version=1.0.0 proba=0.8899 duree_ms=295.1
+INFO:     127.0.0.1:60382 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-24 21:53:48,015 INFO prediction id=1fe9b456 version=1.0.0 proba=0.0011 duree_ms=195.6
+INFO:     127.0.0.1:61277 - "POST /v1/predict HTTP/1.1" 200 OK
+django_api_arretee.png : ['Service de prediction indisponible, reessayez plus tard.']
+	
+DATE
+	
+MONTANT
+	
+ANCIENNETE
+	
+FREQ 24H
+	
+NUIT
+	
+PROBABILITE
+	
+FRAUDE
+	
+ID REQUETE
+
+	24 décembre 2026 21:53	120,0	30	4		0,0011		1fe9b456
+	24 décembre 2026 21:53	1800,0	30	4		0,8899		0be8e785

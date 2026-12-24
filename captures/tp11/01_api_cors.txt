@@ -1,0 +1,12 @@
+
+== API lancee avec --env-file .env
+2026-12-24 21:51:15,338 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+PS> python verifier_cors.py
+http://localhost:8081    -> 200  autorisee
+http://localhost:8082    -> 200  autorisee
+http://localhost:9999    -> 400  REFUSEE
+
+PS> python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"7e065bd9"}
+

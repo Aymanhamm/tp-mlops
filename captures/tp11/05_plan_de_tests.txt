@@ -1,0 +1,42 @@
+benali : 'Fraude probable : probabilite 0.8899 modele 1.0.0 - ref. 751b1a16' (1.2 s)
+montant_negatif : 'Donnees saisies invalides.' (0.8 s)
+  console : Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+-- trace : reference de l'application puis du site Django
+trace : 'Fraude probable : probabilite 0.8899 modele 1.0.0 - ref. 81b6b051' (1.5 s)
+django_trace.png : ['Fraude probable : probabilite 0,8899 - modele 1.0.0, reference eec81631']
+PS> docker logs fraude-tp11
+2026-12-24 21:59:46,248 INFO prediction id=4493ae3b version=1.0.0 proba=0.8899 duree_ms=908.0
+INFO:     172.17.0.1:35692 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:59926 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:59942 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     172.17.0.1:52646 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+2026-12-24 22:00:34,283 INFO prediction id=751b1a16 version=1.0.0 proba=0.8899 duree_ms=573.3
+INFO:     172.17.0.1:52646 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47570 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47570 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:59834 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+2026-12-24 22:01:20,863 INFO prediction id=81b6b051 version=1.0.0 proba=0.8899 duree_ms=582.0
+INFO:     172.17.0.1:59834 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-24 22:01:37,595 INFO prediction id=eec81631 version=1.0.0 proba=0.8899 duree_ms=422.8
+INFO:     172.17.0.1:39274 - "POST /v1/predict HTTP/1.1" 200 OK
+mauvaise_cle : 'Application non autorisee.' (0.8 s)
+  console : Failed to load resource: the server responded with a status of 401 (Unauthorized)
+-- conteneur arrete
+api_arretee : 'Pas de connexion au service.' (0.8 s)
+  console : Failed to load resource: net::ERR_CONNECTION_REFUSED
+django_conteneur_arrete.png : ['Service de prediction indisponible, reessayez plus tard.']
+fraude-tp11
+2cf58ce3f10cd9af7eb7d5c1093b9ac499198ba3378e3b2bc42938c8add30cf0
+sans_cors : 'Pas de connexion au service.' (0.9 s)
+  console : Access to fetch at 'http://localhost:8000/v1/predict' from origin 'http://localhost:8082' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+  console : Failed to load resource: net::ERR_FAILED
+PS> docker logs sans-cors
+2026-12-24 22:03:38,705 INFO origines web autorisees (CORS) : AUCUNE
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:47908 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:59674 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+sans-cors
+api_muette : 'Le service ne repond pas, reessayez.' (8.5 s)
