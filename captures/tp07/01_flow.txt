@@ -1,0 +1,184 @@
+== 1. parametres de reference
+PS> python flow_mlops.py
+22:01:14.888 | INFO    | Flow run 'capable-oxpecker' - Beginning flow run 'capable-oxpecker' for flow 'reentrainement-fraude'
+22:01:15.305 | INFO    | Flow run 'capable-oxpecker' - View at http://127.0.0.1:4200/runs/flow-run/fb252353-4527-4d22-80f8-6d11ff6afcb5
+22:01:51.907 | INFO    | Task run 'rejouer_pipeline-5e9' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+22:01:52.022 | INFO    | Task run 'rejouer_pipeline-5e9' - Finished in state Completed()
+22:01:52.199 | INFO    | Task run 'lire_metriques-1af' - Finished in state Completed()
+22:01:52.279 | INFO    | Task run 'valider-e72' - F1 0.8636 >= 0.82 : modele accepte
+22:01:52.325 | INFO    | Task run 'valider-e72' - Finished in state Completed()
+22:01:52.387 | INFO    | Task run 'notifier-f68' - NOTIFICATION equipe : nouveau modele F1=0.8636
+22:01:52.426 | INFO    | Task run 'notifier-f68' - Finished in state Completed()
+22:01:53.006 | INFO    | Flow run 'capable-oxpecker' - Finished in state Completed()
+
+== 2. max_depth: 2
+PS> python flow_mlops.py
+22:02:43.540 | INFO    | Flow run 'energetic-cougar' - Beginning flow run 'energetic-cougar' for flow 'reentrainement-fraude'
+22:02:43.756 | INFO    | Flow run 'energetic-cougar' - View at http://127.0.0.1:4200/runs/flow-run/34002442-8743-4235-bb26-1ee35232a5e6
+22:05:05.369 | INFO    | Task run 'rejouer_pipeline-383' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.2013, 'precision': 1.0, 'recall': 0.1119}
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+        git add dvc.lock
+
+To enable auto staging, run:
+
+        dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+22:05:05.389 | INFO    | Task run 'rejouer_pipeline-383' - Finished in state Completed()
+22:05:05.448 | INFO    | Task run 'lire_metriques-ead' - Finished in state Completed()
+22:05:05.494 | ERROR   | Task run 'valider-7c4' - Task run failed with exception: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1072, in run_context
+    yield self
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "D:\PROJECTS\tp-mlops\flow_mlops.py", line 20, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+22:05:05.521 | ERROR   | Task run 'valider-7c4' - Finished in state Failed('Task run encountered an exception ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+22:05:05.529 | ERROR   | Flow run 'energetic-cougar' - Encountered exception during execution: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1449, in run_context
+    yield self
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2337, in run_flow_sync
+    engine.call_flow_fn()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1471, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "D:\PROJECTS\tp-mlops\flow_mlops.py", line 32, in reentrainement
+    valider(mets)
+    ~~~~~~~^^^^^^
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+        task=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 2046, in run_task
+    return run_task_sync(**kwargs)
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 636, in result
+    raise self._raised
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1072, in run_context
+    yield self
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "D:\PROJECTS\tp-mlops\flow_mlops.py", line 20, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+22:05:05.896 | INFO    | Flow run 'energetic-cougar' - Finished in state Failed('Flow run encountered an exception: ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "D:\PROJECTS\tp-mlops\flow_mlops.py", line 36, in <module>
+    reentrainement()
+    ~~~~~~~~~~~~~~^^
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\flows.py", line 1908, in __call__
+    return run_flow(
+        flow=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2496, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2339, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 851, in result
+    raise self._raised
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1449, in run_context
+    yield self
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2337, in run_flow_sync
+    engine.call_flow_fn()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1471, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "D:\PROJECTS\tp-mlops\flow_mlops.py", line 32, in reentrainement
+    valider(mets)
+    ~~~~~~~^^^^^^
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+        task=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 2046, in run_task
+    return run_task_sync(**kwargs)
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 636, in result
+    raise self._raised
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1072, in run_context
+    yield self
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "D:\PROJECTS\tp-mlops\flow_mlops.py", line 20, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+
+== 3. retour a max_depth: 12
+PS> python flow_mlops.py
+22:05:25.935 | INFO    | Flow run 'industrious-crocodile' - Beginning flow run 'industrious-crocodile' for flow 'reentrainement-fraude'
+22:05:26.015 | INFO    | Flow run 'industrious-crocodile' - View at http://127.0.0.1:4200/runs/flow-run/0fa4840b-11f8-4e1f-bf24-da5cae744896
+22:05:44.745 | INFO    | Task run 'rejouer_pipeline-245' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+Stage 'evaluer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+        git add dvc.lock
+
+To enable auto staging, run:
+
+        dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+22:05:44.761 | INFO    | Task run 'rejouer_pipeline-245' - Finished in state Completed()
+22:05:44.794 | INFO    | Task run 'lire_metriques-e30' - Finished in state Completed()
+22:05:44.823 | INFO    | Task run 'valider-b98' - F1 0.8636 >= 0.82 : modele accepte
+22:05:44.835 | INFO    | Task run 'valider-b98' - Finished in state Completed()
+22:05:44.856 | INFO    | Task run 'notifier-739' - NOTIFICATION equipe : nouveau modele F1=0.8636
+22:05:44.868 | INFO    | Task run 'notifier-739' - Finished in state Completed()
+22:05:44.999 | INFO    | Flow run 'industrious-crocodile' - Finished in state Completed()
+

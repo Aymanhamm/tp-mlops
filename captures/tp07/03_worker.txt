@@ -1,0 +1,23 @@
+Discovered type 'process' for work pool 'pool-tp'.
+Worker 'ProcessWorker bddbfde6-0e9b-49b7-84ea-d4bde7ae70d5' started!
+22:11:08.488 | INFO    | prefect.flow_runs.worker - Worker 'ProcessWorker bddbfde6-0e9b-49b7-84ea-d4bde7ae70d5' submitting flow run '9907953c-9405-4e70-bbb2-daa5a8708032'
+22:11:12.345 | INFO    | prefect.flow_runs.worker - Flow run 'complex-auk' submitted to infrastructure
+22:11:33.209 | INFO    | Flow run 'complex-auk' - Running 1 deployment pull step(s)
+22:11:33.304 | INFO    | Flow run 'complex-auk' - Executing deployment step: set_working_directory
+22:11:35.417 | INFO    | Flow run 'complex-auk' - Deployment step 'set_working_directory' completed successfully
+22:11:36.180 | INFO    | Flow run 'complex-auk' - All deployment steps completed successfully
+22:11:53.442 | INFO    | Flow run 'complex-auk' - Beginning flow run 'complex-auk' for flow 'reentrainement-fraude'
+22:11:53.524 | INFO    | Flow run 'complex-auk' - View at http://127.0.0.1:4200/runs/flow-run/9907953c-9405-4e70-bbb2-daa5a8708032
+22:12:08.813 | INFO    | Task run 'rejouer_pipeline-4b1' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+22:12:08.828 | INFO    | Task run 'rejouer_pipeline-4b1' - Finished in state Completed()
+22:12:08.860 | INFO    | Task run 'lire_metriques-a4b' - Finished in state Completed()
+22:12:08.885 | INFO    | Task run 'valider-6a0' - F1 0.8636 >= 0.82 : modele accepte
+22:12:08.899 | INFO    | Task run 'valider-6a0' - Finished in state Completed()
+22:12:08.922 | INFO    | Task run 'notifier-1de' - NOTIFICATION equipe : nouveau modele F1=0.8636
+22:12:08.935 | INFO    | Task run 'notifier-1de' - Finished in state Completed()
+22:12:09.156 | INFO    | Flow run 'complex-auk' - Finished in state Completed()

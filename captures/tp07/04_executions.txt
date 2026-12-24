@@ -1,0 +1,14 @@
+PS> prefect flow-run ls
+                                   Flow Runs                                   
+┌──────────────────────────────┬───────────────┬────────────────┬───┬─────────┐
+│                           ID │ Flow          │ Name           │ … │ When    │
+├──────────────────────────────┼───────────────┼────────────────┼───┼─────────┤
+│ 9907953c-9405-4e70-bbb2-daa… │ reentraineme… │ complex-auk    │ … │ 6 minu… │
+│ 01a2aa17-b52e-748b-af5a-931… │ reentraineme… │ ancient-salam… │ … │ a mont… │
+│ 01a2aa17-b52e-79eb-864d-aa1… │ reentraineme… │ competent-mar… │ … │ 10 day… │
+│ 01a2aa17-b52b-7301-8e1b-838… │ reentraineme… │ responsible-w… │ … │ 3 days… │
+│ 0fa4840b-11f8-4e1f-bf24-da5… │ reentraineme… │ industrious-c… │ … │ 12 min… │
+│ 34002442-8743-4235-bb26-1ee… │ reentraineme… │ energetic-cou… │ … │ 13 min… │
+│ fb252353-4527-4d22-80f8-6d1… │ reentraineme… │ capable-oxpec… │ … │ 16 min… │
+└──────────────────────────────┴───────────────┴────────────────┴───┴─────────┘
+
