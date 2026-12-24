@@ -21,7 +21,7 @@ with mlflow.start_run(run_name=f'rf-{n_estimators}-{max_depth}'):
                         'recall': recall_score(yte, pred),
                         'roc_auc': roc_auc_score(yte, proba)})
     commit = subprocess.getoutput('git rev-parse --short HEAD')
-    mlflow.set_tags({'auteur': 'votre-nom', 'commit': commit,
+    mlflow.set_tags({'auteur': 'Ayman Hammouch', 'commit': commit,
                      'jeu_de_donnees': 'transactions v1'})
     ConfusionMatrixDisplay.from_predictions(yte, pred)
     plt.savefig('reports/confusion.png', dpi=110, bbox_inches='tight')
@@ -29,5 +29,5 @@ with mlflow.start_run(run_name=f'rf-{n_estimators}-{max_depth}'):
     imp = {k: float(v) for k, v in zip(X.columns, m.feature_importances_.round(4))}
     json.dump(imp, open('reports/importances.json', 'w'), indent=2)
     mlflow.log_artifact('reports/importances.json')
-    mlflow.sklearn.log_model(m, name='model', input_example=Xte[:3])
+    mlflow.sklearn.log_model(m, name='model', input_example=Xte[:3], skops_trusted_types=['sklearn.tree._tree.Tree'])
     print('F1 =', round(f1_score(yte, pred), 4))

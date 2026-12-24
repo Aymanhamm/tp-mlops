@@ -1,0 +1,7 @@
+PS> python -c import mlflow; from mlflow import MlflowClient as C; mlflow.set_tracking_uri('http://127.0.0.1:5000'); print({a: C().get_model_version_by_alias('fraude', a).version for a in ('staging','production')})
+{'staging': '2', 'production': '2'}
+
+PS> python src/retour_arriere.py
+servi : [1]
+servi : [1]
+
