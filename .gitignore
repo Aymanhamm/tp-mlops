@@ -1,5 +1,29 @@
+# environnement et caches
 .venv/
+__pycache__/
+.pytest_cache/
+
+# MLflow (local)
 mlruns/
 mlartifacts/
-__pycache__/
-mlflow.db
+mlflow.db*
+
+# secrets
+.env
+certs/
+*.pem
+*.key
+
+# fichiers générés
+*.tar
+db.sqlite3
+data/transactions_corrompu.csv
+tp10-api/api/brouillon_corrige.py
+.client*.txt
+models/model_flaml.pkl
+
+# outils
+.idea/
+node_modules/
+build/
+.dart_tool/
