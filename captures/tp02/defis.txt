@@ -1,11 +1,50 @@
-PS> python src/valider.py
-validation OK : 5000 lignes, taux de fraude 11.4%
+PS> python src/mesurer.py
+taille : 8.15 Mo | latence : 147.1 ms pour 1250 lignes
 
-PS> python src/valider.py data/transactions_corrompu.csv
-VALIDATION ECHOUEE
- - valeurs manquantes : 25
- - montants <= 0 : 40 lignes
- - nuit doit valoir 0 ou 1
+PS> python pipeline_defi.py ayman
+2026/12/24 22:20:13 INFO mlflow.tracking.fluent: Experiment with name 'defi-tp2' does not exist. Creating a new experiment.
+preparation : 3750 lignes train / 1250 lignes test
+entrainement : modele ecrit dans models/model.pkl
+evaluation : {'f1': 0.8636, 'precision': 0.8769, 'recall': 0.8507}
+taille : 8.15 Mo | latence : 223.5 ms pour 1250 lignes
+ayman : F1 0.8636 | 8.15 Mo | 223.5 ms | contraintes NON respectees
+🏃 View run ayman at: http://127.0.0.1:5000/#/experiments/4/runs/7623704e73654267b7a668042c615619
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/4
+
+PS> python pipeline_defi.py ayman
+preparation : 3750 lignes train / 1250 lignes test
+entrainement : modele ecrit dans models/model.pkl
+evaluation : {'f1': 0.8615, 'precision': 0.8889, 'recall': 0.8358}
+taille : 1.65 Mo | latence : 30.6 ms pour 1250 lignes
+ayman : F1 0.8615 | 1.65 Mo | 30.6 ms | contraintes OK
+🏃 View run ayman at: http://127.0.0.1:5000/#/experiments/4/runs/0d1857f71dfa4330a40f62a62e065e67
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/4
+
+PS> python pipeline.py
+validation OK : 5000 lignes, taux de fraude 11.4%
+preparation : 3750 lignes train / 1250 lignes test
+entrainement : modele ecrit dans models/model.pkl
+evaluation : {'f1': 0.8636, 'precision': 0.8769, 'recall': 0.8507}
+D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator DecisionTreeClassifier from version 1.8.0 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator RandomForestClassifier from version 1.8.0 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+Registered model 'fraude-tp2' already exists. Creating a new version of this model...
+2026/12/24 22:29:20 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: fraude-tp2, version 3
+Created version '3' of model 'fraude-tp2'.
+🏃 View run valider at: http://127.0.0.1:5000/#/experiments/2/runs/cf4252092be84492a77fd1fe58a5fc65
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+🏃 View run preparer at: http://127.0.0.1:5000/#/experiments/2/runs/456717b7143742ea968f986ab906a207
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+🏃 View run entrainer at: http://127.0.0.1:5000/#/experiments/2/runs/83993ab6d6b64f3bb0322f31edfcf86f
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+🏃 View run evaluer at: http://127.0.0.1:5000/#/experiments/2/runs/3d9e4e9189d54585a4eeaaa2228820b3
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+modele accepte (F1 0.8636 >= 0.82) et enregistre
+🏃 View run pipeline at: http://127.0.0.1:5000/#/experiments/2/runs/a1260fb881844f8d8dc5d5918b8ac7c1
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
 
 PS> python src/seuil_cout.py
 D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator DecisionTreeClassifier from version 1.8.0 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
@@ -18,12 +57,9 @@ seuil 0.50 : (20800, 20, 16)
 meilleur seuil 0.06 : cout 7600 MAD, 2 fraudes manquees, 112 fausses alertes
 economie : 13200 MAD (63%)
 
-PS> python src/mesurer.py
-D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator DecisionTreeClassifier from version 1.8.0 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
-https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
-  warnings.warn(
-D:\PROJECTS\tp-mlops\.venv\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator RandomForestClassifier from version 1.8.0 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
-https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
-  warnings.warn(
-taille : 8.15 Mo | latence : 137.7 ms pour 1250 lignes
+PS> python src/valider.py data/transactions_corrompu.csv
+VALIDATION ECHOUEE
+ - valeurs manquantes : 25
+ - montants <= 0 : 40 lignes
+ - nuit doit valoir 0 ou 1
 

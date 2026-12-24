@@ -6,3 +6,6 @@ entrainement:
   max_depth: 12
 validation:
   seuil_f1: 0.82
+defi:
+  taille_max_mo: 2.0
+  latence_max_ms: 49.0
