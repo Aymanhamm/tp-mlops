@@ -1,0 +1,37 @@
+PS> dvc exp run -S entrainement.n_estimators=600 -S entrainement.max_depth=20
+Reproducing experiment 'glial-glia'
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8593, 'precision': 0.876, 'recall': 0.8433}
+Updating lock file 'dvc.lock'
+
+Ran experiment(s): glial-glia
+Experiment results have been applied to your workspace.
+
+PS> dvc params diff
+Path         Param                      HEAD    workspace
+params.yaml  entrainement.max_depth     12      20
+params.yaml  entrainement.n_estimators  300     600
+
+PS> dvc metrics diff
+Path                  Metric     HEAD    workspace    Change
+reports\metrics.json  f1         0.8636  0.8593       -0.0043
+reports\metrics.json  precision  0.8769  0.876        -0.0009
+reports\metrics.json  recall     0.8507  0.8433       -0.0074
+
+PS> dvc exp show --no-pager --drop taille|latence|defi|Created|data|src|models
+ ──────────────────────────────────────────────────────────────────────────── 
+  Experiment                     f1   precision    preparation.test_size   …  
+ ──────────────────────────────────────────────────────────────────────────── 
+  workspace                  0.8593       0.876    0.25                    …  
+  main                       0.8636      0.8769    0.25                    …  
+  └── f0180cf [glial-glia]   0.8593       0.876    0.25                    …  
+ ──────────────────────────────────────────────────────────────────────────── 
+
