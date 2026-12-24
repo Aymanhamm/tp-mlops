@@ -43,5 +43,4 @@ Les TP 9 à 11 ont leur propre dossier avec leur `requirements.txt` ou leur `Doc
 ## Ce qui manque
 
 - TP 5 : les trois recherches FLAML (10, 60 et 120 s) n'ont pas de journal ici, et le composant AutoML de KNIME n'a pas été exécuté.
-- TP 6 : scripts présents, mais pas les sorties d'exécution. Le tableau utilise les valeurs de l'énoncé.
 - TP 11 : application Flutter testée dans le navigateur, pas sur un téléphone.

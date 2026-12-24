@@ -1,0 +1,15 @@
+PS> python src/client.py 8100
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 175.7 ms
+p95     434.9 ms
+
+PS> python src/client.py 8100
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 152.8 ms
+p95     403.4 ms
+
+PS> python src/client.py 8100
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 165.2 ms
+p95     390.5 ms
+

@@ -1,0 +1,18 @@
+== H2O arrete
+PS> python src/client.py 8101
+reponse : 200 {'predictions': [1]}
+mediane 28.9 ms
+p95     41.0 ms
+
+== H2O redemarre, point de terminaison 8100 inchange
+Encountered an unexpected error while evaluating the model. Verify that the serialized input Dataframe is compatible with the model for inference.
+HTTP 400
+== point de terminaison 8100 relance
+PS> python src/client.py 8100
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 392.3 ms
+p95     659.4 ms
+
+
+== journal du serveur H2O
+12-24 22:52:59.732 127.0.0.1:54321       20328  0865974-19  WARN water.default: Object 'StackedEnsemble_AllModels_1_AutoML_1_20261224_224314' not found in function: predict for argument: model

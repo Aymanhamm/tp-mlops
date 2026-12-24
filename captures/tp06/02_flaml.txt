@@ -1,0 +1,12 @@
+PS> python src/flaml_automl.py
+2026/12/24 22:46:41 WARNING mlflow.sklearn: Saving scikit-learn models in the pickle or cloudpickle format requires exercising caution because these formats rely on Python's object serialization mechanism, which can execute arbitrary code during deserialization. The recommended safe alternative is the 'skops' format. For more information, see: https://scikit-learn.org/stable/model_persistence.html
+Successfully registered model 'fraude-flaml'.
+2026/12/24 22:47:27 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: fraude-flaml, version 1
+Created version '1' of model 'fraude-flaml'.
+modele retenu : lgbm | F1 test = 0.8359
+🏃 View run flaml-25-essais at: http://127.0.0.1:5000/#/experiments/5/runs/40e22a7a1879458da420ed0017fee354
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/5
+
+PS> python src/promouvoir.py fraude-flaml
+version 1 promue
+
